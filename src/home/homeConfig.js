@@ -102,7 +102,7 @@ export const clients = [
  * poster: optional cover image; when empty, the video's YouTube thumbnail is used.
  */
 export const explainer = {
-  youtube: "https://www.youtube.com/watch?v=LF2JI-w97YA",
+  youtube: "https://www.youtube.com/watch?v=ihuopBHH04g",
   poster: "https://res.cloudinary.com/ebuka1122/image/upload/v1793477353/allAssets/Sk%C3%A6rmbillede_2026-10-31_210736_h5cbhl.png",
   title: "See StoreLense in action",
   length: "About 2 minutes",
