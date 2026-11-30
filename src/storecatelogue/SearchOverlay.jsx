@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
 import { X, Search as SearchIcon, Plus, ImageOff } from "lucide-react";
+import { onlinePriceOf, mainPhoto, onPhotoError } from "./orderApi";
 import "./SearchOverlay.css";
 
 let CURRENCY = "₦";
@@ -67,14 +68,14 @@ export default function SearchOverlay({ products, query, onQueryChange, onClose,
           <div className='seo-list'>
             {results.map((product) => {
               const theme = getCategoryTheme(product.productCategory);
-              const thumb = product.productImage?.[0];
-              const price = product.discountPrice || product.unitPrice;
+              const thumb = mainPhoto(product, 200);
+              const price = onlinePriceOf(product);
               const outOfStock = product.quantity != null && product.quantity <= 0;
               return (
                 <div key={product._id} className='seo-row' onClick={() => onSelectProduct(product)}>
                   <div className='seo-thumb'>
                     {thumb ? (
-                      <img src={thumb} alt={product.name} loading='lazy' />
+                      <img src={thumb} alt={product.name} loading='lazy' onError={onPhotoError} />
                     ) : (
                       <div className='seo-thumb-fallback' style={{ background: theme.bg }}>
                         <ImageOff size={17} color={theme.fg} />

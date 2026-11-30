@@ -29,6 +29,8 @@ import HomePage from "./home/HomePage.jsx";
 import HospitalityPage from "./hospitality/HospitalityPage.jsx";
 import "./styles/backNav.css";
 import SeoManager from "./site/SeoManager.jsx";
+import OrderTracking from "./storecatelogue/OrderTracking.jsx";
+import ProductPage from "./storecatelogue/ProductPage.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -94,12 +96,14 @@ function App() {
         <Route path='/bookedOrders/' element={<BookOrder />} />
         <Route path='/stores/:storeID' element={<StoreCatalogue />} />
         <Route path='/check-out/' element={<HardwareCheckoutPage />} />
+        <Route path='/product/:slug' element={<ProductPage />} />
         {/* hospitality: venue ordering pages */}
         <Route path='/restaurant/:venueId' element={<VenueStorefront venueType='restaurant' />} />
         <Route path='/bar/:venueId' element={<VenueStorefront venueType='bar' />} />
         <Route path='/cafe/:venueId' element={<VenueStorefront venueType='cafe' />} />
-        <Route path='/track' element={<TrackOrder />} />
-        <Route path='/track/:trackingCode' element={<TrackOrder />} />
+        <Route path='/track' element={<TrackOrder />} /> //hospitality: venue ordering pages
+        <Route path='/track/:trackingCode' element={<TrackOrder />} /> //hospitality: venue ordering pages
+        <Route path='/order/:orderNumber' element={<OrderTracking />} />
         <Route path='*' element={<div> 404 Not Found</div>} />
       </Routes>
     </BrowserRouter>

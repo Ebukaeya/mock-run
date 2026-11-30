@@ -1,0 +1,157 @@
+/* PickupCodeCard — pickup code + QR on the tracking page (slpc__) */
+.slpc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px dashed #a6dbe2;
+  border-radius: 16px;
+  background: #f2fafb;
+  font-family:
+    "Nunito",
+    -apple-system,
+    sans-serif;
+}
+.slpc--ready {
+  border-style: solid;
+  border-color: #37b4c5;
+  background: #e9f6f8;
+}
+.slpc__text {
+  flex: 1;
+  min-width: 0;
+}
+.slpc__label {
+  display: block;
+  color: #23838f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.slpc__digits {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.slpc__digits span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 56px;
+  border: 1px solid #bfe5ea;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f2a47;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 30px;
+  font-weight: 800;
+}
+.slpc__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: #4e5d70;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.slpc__note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #23838f;
+}
+.slpc__qr {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 6px;
+  border: 1px solid #bfe5ea;
+  border-radius: 14px;
+  background: #ffffff;
+  cursor: zoom-in;
+  font-family: inherit;
+}
+.slpc__qr img {
+  display: block;
+  width: 112px;
+  height: 112px;
+}
+.slpc__qr span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #23838f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* full screen, white, for the store's camera */
+.slpc__full {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: #ffffff;
+  color: #0f2a47;
+  font-family:
+    "Nunito",
+    -apple-system,
+    sans-serif;
+  text-align: center;
+}
+.slpc__full img {
+  width: min(78vw, 360px);
+  height: auto;
+}
+.slpc__fullDigits {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.slpc__full p {
+  margin: 0;
+  color: #6b7a8d;
+  font-size: 14px;
+}
+.slpc__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e7ecf2;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f2a47;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .slpc {
+    gap: 12px;
+    padding: 14px;
+  }
+  .slpc__digits span {
+    width: 40px;
+    height: 50px;
+    font-size: 26px;
+  }
+  .slpc__qr img {
+    width: 88px;
+    height: 88px;
+  }
+}

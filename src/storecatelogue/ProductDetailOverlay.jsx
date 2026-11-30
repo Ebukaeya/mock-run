@@ -1,6 +1,9 @@
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X, Minus, Plus, Play, Truck, Tag, ImageOff } from "lucide-react";
+import { X, Minus, Plus, Play, Truck, Tag, ImageOff, Share2, ExternalLink, Check } from "lucide-react";
+import { onlinePriceOf, onlinePhotos, onPhotoError, originalPhotos } from "./orderApi";
+import OptionPicker, { missingOption, showOptionPicker } from "./OptionPicker";
+import RichText from "./RichText";
 import "./ProductDetailOverlay.css";
 
 let CURRENCY = "₦";
@@ -37,19 +40,33 @@ function getMediaType(url = "") {
  * Props:
  * - product: single item from the products array passed to StoreCatalogue
  * - onClose: () => void
- * - onAddToCart: (qty, subUnit | null) => void
+ * - onAddToCart: (qty, subUnit | null, options { size, color } | null) => void
  * - onOpenMedia: (mediaArray, startIndex) => void
+ * - onShare: () => Promise<"shared" | "copied" | null>   (optional) share the product's own link
+ * - onOpenPage: () => void                                 (optional) open the product's own page
+ * - deliveryFee: number | null   delivering this item: its own fee, else the store's
  */
-export default function ProductDetailOverlay({ product, onClose, onAddToCart, onOpenMedia, currency }) {
+export default function ProductDetailOverlay({ product, onClose, onAddToCart, onOpenMedia, currency, onShare, onOpenPage, deliveryFee = null }) {
   CURRENCY = currency || CURRENCY;
-  const media = product.productImage?.length ? product.productImage : [];
+  const media = onlinePhotos(product); // background removed when the product asks for it
   const [activeIndex, setActiveIndex] = useState(0);
   const [qty, setQty] = useState(1);
   const [subUnit, setSubUnit] = useState(product.hasSubUnits ? product.subUnits?.[0] : null);
-  const [expanded, setExpanded] = useState(false);
+  const [options, setOptions] = useState({ size: null, color: null });
+  const [askOptions, setAskOptions] = useState(false);
+  const [copied, setCopied] = useState(false);
   const touchStartX = useRef(null);
 
-  const price = subUnit ? subUnit.sellingPrice : product.discountPrice || product.unitPrice;
+  const share = async () => {
+    if (!onShare) return;
+    const result = await onShare();
+    if (result === "copied") {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const price = onlinePriceOf(product, subUnit); // same rule as checkout and the server
   const stock = subUnit ? subUnit.quantityOfSubUnitInStock : product.quantity;
   const inStock = stock == null || stock > 0;
 
@@ -68,8 +85,17 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
   };
 
   const description = product.productDescription || "";
-  const isLong = description.length > 160;
-  const shownDescription = expanded || !isLong ? description : description.slice(0, 160) + "…";
+
+  /* a size or colour still to choose: show it on the picker instead of adding */
+  const add = () => {
+    if (missingOption(product, options)) {
+      setAskOptions(true);
+      showOptionPicker();
+      return;
+    }
+    const chosen = options.size || options.color ? { size: options.size || null, color: options.color || null } : null;
+    onAddToCart(qty, subUnit, chosen);
+  };
 
   return createPortal(
     <div className='pdo-overlay'>
@@ -78,13 +104,13 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
           <X size={20} />
         </button>
 
-        <div className='pdo-media' onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+        <div className={`pdo-media${product.removeBackground ? " pdo-media--clean" : ""}`} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           {media.length > 0 ? (
             <div className='pdo-media-track' style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
               {media.map((url, i) => {
                 const type = getMediaType(url);
                 return (
-                  <button key={i} className='pdo-media-item' onClick={() => onOpenMedia(media, i)} aria-label='View fullscreen'>
+                  <button key={i} className='pdo-media-item' onClick={() => onOpenMedia(originalPhotos(product), i)} aria-label='View fullscreen'>
                     {type === "video" ? (
                       <>
                         <video src={url} muted playsInline preload='metadata' />
@@ -93,7 +119,7 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
                         </span>
                       </>
                     ) : (
-                      <img src={url} alt={product.name} loading='lazy' />
+                      <img src={url} alt={product.name} loading='lazy' onError={onPhotoError} />
                     )}
                   </button>
                 );
@@ -159,6 +185,8 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
             </div>
           )}
 
+          <OptionPicker product={product} value={options} onChange={setOptions} missing={askOptions} />
+
           {(product.onSales || product.canBeDelivered) && (
             <div className='pdo-badges'>
               {product.onSales && (
@@ -169,7 +197,23 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
               {product.canBeDelivered && (
                 <div className='pdo-badge'>
                   <Truck size={14} /> Delivery {product.deliveryTime ? `in ${product.deliveryTime}d` : "available"}
+                  {deliveryFee != null && ` · ${deliveryFee > 0 ? formatPrice(deliveryFee) : "free"}`}
                 </div>
+              )}
+            </div>
+          )}
+
+          {(onShare || onOpenPage) && (
+            <div className='pdo-links'>
+              {onShare && (
+                <button type='button' className='pdo-link' onClick={share}>
+                  {copied ? <Check size={14} /> : <Share2 size={14} />} {copied ? "Link copied" : "Share"}
+                </button>
+              )}
+              {onOpenPage && (
+                <button type='button' className='pdo-link' onClick={onOpenPage}>
+                  <ExternalLink size={14} /> Full product page
+                </button>
               )}
             </div>
           )}
@@ -177,20 +221,13 @@ export default function ProductDetailOverlay({ product, onClose, onAddToCart, on
           {description && (
             <div className='pdo-description'>
               <h3>Product Detail</h3>
-              <p>
-                {shownDescription}{" "}
-                {isLong && (
-                  <button className='pdo-readmore' onClick={() => setExpanded((v) => !v)}>
-                    {expanded ? "Show Less" : "Read More"}
-                  </button>
-                )}
-              </p>
+              <RichText html={description} collapsedHeight={110} />
             </div>
           )}
         </div>
 
         <div className='pdo-footer'>
-          <button className='pdo-add-btn' disabled={!inStock} onClick={() => onAddToCart(qty, subUnit)}>
+          <button className='pdo-add-btn' disabled={!inStock} onClick={add}>
             {inStock ? `Add ${qty} to Cart · ${formatPrice(price * qty)}` : "Out of Stock"}
           </button>
         </div>

@@ -98,7 +98,7 @@
   height: 18px;
   padding: 0 4px;
   border-radius: 9px;
-  background: #1d6fd8;
+  background: #37b4c5;
   color: #ffffff;
   font-family: "Nunito", monospace;
   font-size: 11px;
@@ -146,7 +146,7 @@
   font-size: 11px;
   font-weight: 600;
   color: #37b4c5;
-  background: rgba(55, 180, 197, 0.12);
+  background: #e9f6f8;
   padding: 2px 9px;
   border-radius: 100px;
 }
@@ -174,8 +174,27 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
+  padding: 0;
+  border: none;
+  background: none;
   color: #0f2a47;
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.slc-rating small {
+  color: #6b7a8d;
+  font-weight: 400;
+}
+
+.slc-rating-link {
+  margin-left: 4px;
+  color: #37b4c5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .slc-star-icon {
@@ -213,7 +232,7 @@
 
 .slc-action-btn:hover {
   border-color: #37b4c5;
-  color: #1d6fd8;
+  color: #37b4c5;
 }
 
 .slc-action-btn:active {
@@ -374,7 +393,7 @@
   position: absolute;
   top: 8px;
   left: 8px;
-  background: #1d6fd8;
+  background: #37b4c5;
   color: #ffffff;
   font-size: 10.5px;
   font-weight: 700;
@@ -466,8 +485,18 @@
   }
 
   .slc-actions-row {
-    max-width: 420px;
+    max-width: 600px;
     margin: 0 auto;
+  }
+
+  .slc-perks {
+    justify-content: center;
+    padding: 12px 0 0;
+  }
+
+  .slc-notice {
+    width: 100%;
+    margin: 12px 0 0;
   }
 }
 
@@ -476,10 +505,454 @@
     max-width: 1120px;
   }
 }
+
+/* Header buttons on the right: your orders + search */
+.slc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---------- Added: perks, notices, filters, sort ---------- */
+
+.slc-dot {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  background: #12a150;
+}
+
+@media (max-width: 480px) {
+  .slc-actions-row {
+    gap: 6px;
+  }
+
+  .slc-action-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+}
+
+.slc-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px 0;
+}
+
+.slc-perks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: #e9f6f8;
+  color: #23838f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.slc-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: 12px 16px 0;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 12px;
+  color: #0f2a47;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.slc-notice span {
+  flex: 1;
+}
+
+.slc-notice b {
+  font-weight: 700;
+}
+
+.slc-notice--paused {
+  background: #fff4dc;
+  color: #7a4d00;
+}
+
+.slc-notice--order {
+  border: 1px solid #bfe5ea;
+  background: #e9f6f8;
+  cursor: pointer;
+}
+
+.slc-notice--order b {
+  display: block;
+}
+
+.slc-notice--order svg {
+  flex-shrink: 0;
+  color: #37b4c5;
+}
+
+.slc-clear {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: #37b4c5;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slc-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 14px;
+}
+
+.slc-filters {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slc-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.slc-filter,
+.slc-sort {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px dashed #cfd8e3;
+  border-radius: 100px;
+  background: transparent;
+  color: #6b7a8d;
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slc-filter--on {
+  border-style: solid;
+  border-color: #37b4c5;
+  background: #e9f6f8;
+  color: #23838f;
+}
+
+.slc-sort-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.slc-sort {
+  border-style: solid;
+  border-color: #e7ecf2;
+  background: #ffffff;
+  color: #0f2a47;
+}
+
 @media (max-width: 420px) {
+  .slc-sort span {
+    display: none;
+  }
+
+  .slc-sort {
+    width: 32px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.slc-sort-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.slc-sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 8;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #e7ecf2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 42, 71, 0.14);
+  list-style: none;
+}
+
+.slc-sort-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: #0f2a47;
+  font-family: "Nunito", sans-serif;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.slc-sort-menu button:hover,
+.slc-sort-menu button[aria-selected="true"] {
+  background: #f2f6fa;
+}
+
+.slc-sort-menu svg {
+  color: #37b4c5;
+}
+
+/* ---------- Added: card extras ---------- */
+
+.slc-card-price s {
+  margin-left: 6px;
+  color: #9daab9;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.slc-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.slc-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eef2f6;
+  color: #6b7a8d;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.slc-tag--few {
+  background: #fff1e6;
+  color: #b54708;
+}
+
+.slc-heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #6b7a8d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.slc-heart:active {
+  transform: scale(0.88);
+}
+
+.slc-heart--on {
+  color: #e2482f;
+}
+
+.slc-heart--on svg {
+  fill: #e2482f;
+}
+
+.slc-stepper {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  border-radius: 100px;
+  background: #37b4c5;
+  color: #ffffff;
+  cursor: default;
+}
+
+.slc-stepper button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.slc-stepper b {
+  min-width: 14px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Added: cart bar at the bottom ---------- */
+
+.slc-page--cart {
+  padding-bottom: 96px;
+}
+
+.slc-cartbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 18px 0 10px;
+  border: none;
+  border-radius: 18px;
+  background: #0f2a47;
+  box-shadow: 0 12px 28px rgba(15, 42, 71, 0.25);
+  color: #ffffff;
+  font-family: "Nunito", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  animation: slc-up 0.25s ease;
+}
+
+@keyframes slc-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.slc-cartbar-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: #37b4c5;
+  font-weight: 700;
+}
+
+.slc-cartbar b {
+  margin-left: auto;
+  font-weight: 800;
+}
+
+.slc-flash {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  z-index: 9500;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #0f2a47;
+  color: #ffffff;
+  font-family: "Nunito", sans-serif;
+  font-size: 13.5px;
+  transform: translateX(-50%);
+  animation: slc-up 0.2s ease;
+}
+
+/* ---------- Header: store block, and a one-row header on phones ---------- */
+
+.slc-header-store {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .slc-header {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  /* cart goes to the right, next to search */
+  /* the cart button sits on the right, next to search; once something's in the cart, the View cart bar floats at the bottom */
   .slc-icon-btn-cart {
-    position: fixed;
-    bottom: 14px;
-    right: 14px;
+    order: 3;
+  }
+
+  .slc-header-actions {
+    gap: 6px;
+  }
+
+  .slc-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slc-header-logo,
+  .slc-header--stuck .slc-header-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .slc-header-title-row h1 {
+    max-width: none;
+    font-size: 15px;
+    -webkit-line-clamp: 1;
+  }
+
+  /* everything on one line: time · fee · rating */
+  .slc-meta-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .slc-meta-row > * {
+    flex-shrink: 0;
+  }
+
+  .slc-meta-followers,
+  .slc-rating-link,
+  .slc-category-pill {
+    display: none !important;
   }
 }

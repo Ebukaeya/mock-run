@@ -1,0 +1,330 @@
+/* The order's progress as an animated circle track. Prefix: sosr__ */
+
+.sosr {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sosr__ring {
+  position: relative;
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+}
+
+.sosr__ring svg {
+  display: block;
+  overflow: visible;
+}
+
+.sosr__track {
+  stroke: #e9f6f8;
+}
+
+/* the fill draws in (and moves on when the order does) */
+.sosr__fill {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* light running along the fill: it keeps flowing */
+.sosr__flow {
+  stroke: #ffffff;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+  animation: sosr-flow 1.6s linear infinite;
+}
+
+@keyframes sosr-flow {
+  100% {
+    stroke-dashoffset: -64;
+  }
+}
+
+.sosr--ok .sosr__flow {
+  stroke-opacity: 0.4;
+  animation-duration: 2.6s;
+}
+
+/* the head of the fill */
+.sosr__head {
+  transform-origin: 75px 75px;
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sosr__headGlow {
+  fill: #37b4c5;
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sosr-glow 1.6s ease-in-out infinite;
+}
+
+.sosr__headDot {
+  fill: #ffffff;
+}
+
+@keyframes sosr-glow {
+  50% {
+    opacity: 0.05;
+    transform: scale(1.35);
+  }
+}
+
+/* step marks */
+.sosr__dot {
+  fill: #c7d0db;
+}
+
+.sosr__mark--done .sosr__dot {
+  fill: #ffffff;
+  fill-opacity: 0.9;
+}
+
+.sosr__mark--now .sosr__dot {
+  fill: #ffffff;
+  stroke: #9fd9e1;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 2.5;
+}
+
+/* centre */
+.sosr__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sosr__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e9f6f8;
+  color: #23838f;
+}
+
+.sosr--live .sosr__icon {
+  animation: sosr-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes sosr-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.sosr__count {
+  color: #6b7a8d;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* text */
+.sosr__side {
+  flex: 1;
+  min-width: 0;
+}
+
+.sosr__eyebrow {
+  display: block;
+  color: #9daab9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sosr__title {
+  margin: 3px 0 0;
+  color: #0f2a47;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sosr__sub {
+  margin: 3px 0 0;
+  color: #23838f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sosr--bad .sosr__sub,
+.sosr--warn .sosr__sub {
+  color: #6b7a8d;
+}
+
+.sosr__list {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sosr__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  color: #9daab9;
+  font-size: 13.5px;
+}
+
+/* the thin line joining the steps */
+.sosr__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -8px;
+  left: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: #e7ecf2;
+}
+
+.sosr__step--done:not(:last-child)::after {
+  background: #37b4c5;
+}
+
+.sosr__step i {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #cfd8e3;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #ffffff;
+}
+
+.sosr__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sosr__time {
+  flex-shrink: 0;
+  color: #9daab9;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sosr__step--done {
+  color: #0f2a47;
+  font-weight: 600;
+}
+
+.sosr__step--done i {
+  border-color: #37b4c5;
+  background: #37b4c5;
+}
+
+.sosr__step--done .sosr__time {
+  color: #6b7a8d;
+  font-weight: 400;
+}
+
+.sosr__step--now {
+  color: #23838f;
+  font-weight: 700;
+}
+
+.sosr__step--now i {
+  border-color: #37b4c5;
+  box-shadow: 0 0 0 4px #e9f6f8;
+}
+
+.sosr__step--now .sosr__time {
+  color: #23838f;
+  font-weight: 700;
+}
+
+/* cancelled, disputed, under review: the track goes grey */
+.sosr--bad .sosr__arc,
+.sosr--warn .sosr__arc {
+  stroke: #c7d0db;
+}
+
+.sosr--bad .sosr__flow,
+.sosr--warn .sosr__flow {
+  display: none;
+}
+
+.sosr--bad .sosr__step--done i,
+.sosr--warn .sosr__step--done i {
+  border-color: #9daab9;
+  background: #9daab9;
+}
+
+.sosr--bad .sosr__step--done::after,
+.sosr--warn .sosr__step--done::after {
+  background: #c7d0db !important;
+}
+
+.sosr--bad .sosr__icon {
+  background: #fdecec;
+  color: #c0262d;
+}
+
+.sosr--warn .sosr__icon {
+  background: #fff4dc;
+  color: #9a6200;
+}
+
+.sosr--ok .sosr__icon {
+  background: #e3f6eb;
+  color: #0c7a3c;
+}
+
+/* phones: the ring on top, the steps under it at full width */
+@media (max-width: 480px) {
+  .sosr {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .sosr__ring {
+    align-self: center;
+  }
+
+  .sosr__side {
+    text-align: center;
+  }
+
+  .sosr__list {
+    margin-top: 12px;
+    padding-top: 6px;
+    border-top: 1px solid #eef2f6;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sosr__fill,
+  .sosr__head,
+  .sosr__flow,
+  .sosr__headGlow,
+  .sosr__icon {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,596 @@
+/* Checkout (CheckoutOverlay.jsx). Prefix: sco- */
+
+.sco-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1010;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 42, 71, 0.45);
+  font-family:
+    "Nunito",
+    -apple-system,
+    sans-serif;
+  animation: sco-fade 0.2s ease;
+}
+
+.sco-overlay *,
+.sco-overlay *::before,
+.sco-overlay *::after {
+  box-sizing: border-box;
+}
+
+@keyframes sco-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sco-up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+.sco-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 94vh;
+  margin: 0;
+  border-radius: 22px 22px 0 0;
+  background: #ffffff;
+  color: #0f2a47;
+  animation: sco-up 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sco-handle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 4px;
+  margin: 8px auto 4px;
+  border-radius: 4px;
+  background: #e7ecf2;
+}
+
+.sco-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 6px 16px 10px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.sco-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sco-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e7ecf2;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f2a47;
+  cursor: pointer;
+}
+
+.sco-body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 18px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sco-section {
+  padding: 14px 0 6px;
+}
+
+.sco-section + .sco-section {
+  border-top: 1px solid #f1f4f8;
+}
+
+.sco-section h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f2a47;
+}
+
+.sco-hint {
+  margin: 8px 0 0;
+  color: #6b7a8d;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* delivery / pickup */
+.sco-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sco-segBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1.5px solid #e7ecf2;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #6b7a8d;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sco-segBtn span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sco-segBtn b {
+  color: #0f2a47;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sco-segBtn small {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sco-segBtn--on {
+  border-color: #37b4c5;
+  background: #f2fafb;
+  color: #37b4c5;
+}
+
+.sco-segBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* fields */
+.sco-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sco-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.sco-label {
+  color: #4e5d70;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sco-label em {
+  color: #9daab9;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.sco-field input,
+.sco-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #e7ecf2;
+  border-radius: 12px;
+  outline: none;
+  background: #f7f9fb;
+  color: #0f2a47;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  resize: vertical;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sco-field input::placeholder,
+.sco-field textarea::placeholder {
+  color: #9daab9;
+  font-weight: 400;
+}
+
+.sco-field input:focus,
+.sco-field textarea:focus {
+  border-color: #37b4c5;
+  background: #ffffff;
+}
+
+.sco-field--bad input,
+.sco-field--bad textarea {
+  border-color: #e5484d;
+  background: #fffafa;
+}
+
+.sco-err {
+  color: #c0262d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sco-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #37b4c5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* payment */
+.sco-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sco-payOpt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #e7ecf2;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f2a47;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sco-payOpt--on {
+  border-color: #37b4c5;
+  background: #f2fafb;
+}
+
+.sco-payIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #eef2f6;
+  color: #4e5d70;
+}
+
+.sco-payOpt--on .sco-payIcon {
+  background: #37b4c5;
+  color: #ffffff;
+}
+
+.sco-payText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sco-payText b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sco-payText small {
+  color: #6b7a8d;
+  font-size: 12px;
+}
+
+.sco-radio {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #c7d0db;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.sco-payOpt--on .sco-radio {
+  border-color: #37b4c5;
+  background: #37b4c5;
+}
+
+.sco-secure {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: #158a57;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sco-secure svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* stock changes */
+.sco-problems {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #8a5300;
+  font-size: 13px;
+}
+
+.sco-problems svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sco-problems b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.sco-problems ul {
+  margin: 0 0 6px;
+  padding-left: 16px;
+}
+
+/* summary */
+.sco-summary {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f7f9fb;
+}
+
+.sco-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  color: #4e5d70;
+  font-size: 13.5px;
+}
+
+.sco-row span {
+  display: flex;
+  flex-direction: column;
+}
+
+.sco-row small {
+  color: #9daab9;
+  font-size: 11.5px;
+}
+
+.sco-row b {
+  color: #0f2a47;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sco-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed #d7dee6;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sco-total b {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.sco-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.sco-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sco-foot {
+  flex-shrink: 0;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid #eef2f6;
+}
+
+.sco-place {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: #37b4c5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+
+.sco-place:hover:not(:disabled) {
+  background: #2a9fb0;
+}
+
+.sco-place:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sco-place:disabled {
+  background: #a6dbe2;
+  cursor: not-allowed;
+}
+
+.sco-agree {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: #4e5d70;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+.sco-agree svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #16a34a;
+}
+.sco-agree a {
+  color: #23838f;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sco-terms {
+  margin: 4px 0 0;
+  color: #9daab9;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.sco-spin {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: sco-rot 0.8s linear infinite;
+}
+
+@keyframes sco-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 380px) {
+  .sco-two {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sco-body {
+    padding: 4px 14px 10px;
+  }
+}
+
+@media (min-width: 640px) {
+  .sco-overlay {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .sco-sheet {
+    max-height: 90vh;
+    border-radius: 24px;
+  }
+
+  .sco-handle {
+    display: none;
+  }
+
+  .sco-header {
+    padding-top: 14px;
+  }
+}
+
+/* the store's delivery promise */
+.sco-promise {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #e9f6f8;
+  color: #0f2a47;
+  font-size: 13px;
+}
+
+.sco-promise svg {
+  margin-right: 2px;
+  color: #37b4c5;
+}
+
+.sco-promise b {
+  font-weight: 700;
+}
+
+/* placed, Paystack closed without paying */
+.sco-unpaid {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 11px 12px;
+  border: 1px solid #f6d9a8;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #7a4b0c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sco-unpaid svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}

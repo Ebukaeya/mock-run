@@ -20,7 +20,7 @@ const CURRENCY_PDF_FALLBACKS = {
 };
 const DEFAULT_CURRENCY = "₦";
 const NAVY = [15, 42, 71];
-const TEAL = [55, 180, 197];
+const TEAL = [55, 180, 197]; // the store page primary #37B4C5
 const MUTED = [107, 122, 141];
 
 function isPdfSafe(symbol) {
@@ -80,7 +80,7 @@ export function buildQuotationPdf(store, cart, total) {
 
   // ---------- Items table ----------
   const rows = cart.map((item) => [
-    item.product.name + (item.subUnit ? ` (${item.subUnit.name})` : ""),
+    item.product.name + (item.subUnit ? ` (${item.subUnit.name})` : "") + (item.options?.size || item.options?.color ? ` - ${[item.options.size && `Size ${item.options.size}`, item.options.color].filter(Boolean).join(", ")}` : ""),
     String(item.qty),
     formatPricePdf(item.unitPrice, currency),
     formatPricePdf(item.unitPrice * item.qty, currency),

@@ -55,7 +55,7 @@
 }
 
 .seo-input-wrap input:focus {
-  border-color: #37B4C5;
+  border-color: #37b4c5;
 }
 
 .seo-input-wrap input::placeholder {
@@ -154,7 +154,7 @@
   height: 28px;
   border-radius: 50%;
   border: none;
-  background: #37B4C5;
+  background: #37b4c5;
   color: #FFFFFF;
   display: flex;
   align-items: center;

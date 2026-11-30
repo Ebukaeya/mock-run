@@ -1,0 +1,66 @@
+/* RichText — a product description as formatted text (slrt__) */
+.slrt__body {
+  position: relative;
+  overflow: hidden;
+  color: #3f4a5a;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.slrt__body--clipped::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #ffffff);
+}
+.slrt__body p {
+  margin: 0 0 8px;
+}
+.slrt__body p:last-child {
+  margin-bottom: 0;
+}
+.slrt__body h3,
+.slrt__body h4 {
+  margin: 16px 0 6px;
+  color: #0f2a47;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.slrt__body h4 {
+  font-size: 14.5px;
+}
+.slrt__body > h3:first-child,
+.slrt__body > h4:first-child {
+  margin-top: 0;
+}
+.slrt__body ul,
+.slrt__body ol {
+  margin: 4px 0 10px;
+  padding-left: 20px;
+}
+.slrt__body li {
+  margin: 3px 0;
+  padding-left: 2px;
+}
+.slrt__body ul li::marker {
+  color: #37b4c5;
+}
+.slrt__body strong {
+  color: #0f2a47;
+  font-weight: 800;
+}
+.slrt__more {
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #23838f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}

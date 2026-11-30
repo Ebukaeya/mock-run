@@ -1,8 +1,7 @@
 import { createPortal } from "react-dom";
-import { X, Plus, Minus, Trash2, ShoppingBag, Send, ImageOff } from "lucide-react";
+import { X, Plus, Minus, Trash2, ShoppingBag, ImageOff, Truck, ArrowRight, FileDown } from "lucide-react";
+import { mainPhoto, onPhotoError, optionsLabel } from "./orderApi";
 import "./CartOverlay.css";
-
-let CURRENCY = "₦";
 
 const CATEGORY_THEMES = {
   Fruits: { bg: "#FDF1DC", fg: "#B9781A" },
@@ -13,38 +12,47 @@ const CATEGORY_THEMES = {
   Drinks: { bg: "#E6F1FB", fg: "#1D6FD8" },
 };
 const DEFAULT_THEME = { bg: "#EEF2F6", fg: "#8A97A8" };
-
-function getCategoryTheme(category) {
-  return CATEGORY_THEMES[category] || DEFAULT_THEME;
-}
-
-function formatPrice(amount) {
-  return CURRENCY + Number(amount || 0).toLocaleString("en-NG");
-}
+const getCategoryTheme = (category) => CATEGORY_THEMES[category] || DEFAULT_THEME;
 
 /**
  * CartOverlay
  *
- * Slide-up "quotation" sheet, styled like a POS receipt. Lets the customer
- * adjust quantities and send the itemized list to the store's WhatsApp.
+ * Slide-up cart, styled like a POS receipt. The customer adjusts quantities,
+ * sees the fees, then goes to checkout. The quotation PDF is still a download.
+ * Prices shown here are a guide; checkout gets the final ones from the server.
  *
  * Props:
- * - items: cart line items from StoreCatalogue (lineId, product, subUnit, qty, unitPrice)
- * - total: number
- * - storeName: string
- * - onClose: () => void
- * - onUpdateQty: (lineId, newQty) => void  (newQty <= 0 removes the line)
- * - onSendQuotation: () => void
+ * - items: cart lines from StoreCatalogue (lineId, product, subUnit, qty, unitPrice)
+ * - total: items total
+ * - storeName
+ * - onClose()
+ * - onUpdateQty(lineId, newQty)   newQty <= 0 removes the line
+ * - onCheckout()
+ * - onDownloadQuotation()          optional
+ * - currency
+ * - serviceFee, deliveryFee        from getCheckoutInfo (null = not loaded yet)
  */
-export default function CartOverlay({ items, total, storeName, onClose, onUpdateQty, onSendQuotation, currency }) {
-  CURRENCY = currency || CURRENCY;
+export default function CartOverlay({
+  items,
+  total,
+  storeName,
+  onClose,
+  onUpdateQty,
+  onCheckout,
+  onDownloadQuotation,
+  currency = "₦",
+  serviceFee = null,
+  deliveryFee = null,
+}) {
+  const formatPrice = (amount) => `${currency}${Number(amount || 0).toLocaleString("en-NG")}`;
+  const count = items.reduce((n, item) => n + item.qty, 0);
 
   return createPortal(
     <div className='cto-overlay' onClick={onClose}>
-      <div className='cto-sheet' onClick={(e) => e.stopPropagation()}>
+      <div className='cto-sheet' onClick={(e) => e.stopPropagation()} role='dialog' aria-label='Your cart'>
         <div className='cto-handle' />
         <div className='cto-header'>
-          <h2>Your Quotation</h2>
+          <h2>Your cart {count > 0 && <span className='cto-count'>{count}</span>}</h2>
           <button className='cto-close' onClick={onClose} aria-label='Close cart'>
             <X size={18} />
           </button>
@@ -54,60 +62,90 @@ export default function CartOverlay({ items, total, storeName, onClose, onUpdate
           <div className='cto-empty'>
             <ShoppingBag size={32} />
             <p>Your cart is empty</p>
-            <span>Add items from {storeName} to request a quotation.</span>
+            <span>Add items from {storeName} to order.</span>
           </div>
         ) : (
           <>
             <div className='cto-list'>
-              {items.map((item) => (
-                <div className='cto-row' key={item.lineId}>
-                  <div className='cto-thumb'>
-                    {item.product.productImage?.[0] ? (
-                      <img src={item.product.productImage[0]} alt={item.product.name} loading='lazy' />
-                    ) : (
-                      <div className='cto-thumb-fallback' style={{ background: getCategoryTheme(item.product.productCategory).bg }}>
-                        <ImageOff size={16} color={getCategoryTheme(item.product.productCategory).fg} />
+              {items.map((item) => {
+                /* first photo, not a video */
+                const thumb = mainPhoto(item.product, 200);
+                const theme = getCategoryTheme(item.product.productCategory);
+                return (
+                  <div className='cto-row' key={item.lineId}>
+                    <div className='cto-thumb'>
+                      {thumb ? (
+                        <img src={thumb} alt={item.product.name} loading='lazy' onError={onPhotoError} />
+                      ) : (
+                        <div className='cto-thumb-fallback' style={{ background: theme.bg }}>
+                          <ImageOff size={16} color={theme.fg} />
+                        </div>
+                      )}
+                    </div>
+                    <div className='cto-info'>
+                      <div className='cto-name'>
+                        {item.product.name}
+                        {item.subUnit ? ` · ${item.subUnit.name}` : ""}
                       </div>
-                    )}
-                  </div>
-                  <div className='cto-info'>
-                    <div className='cto-name'>
-                      {item.product.name}
-                      {item.subUnit ? ` · ${item.subUnit.name}` : ""}
+                      {item.options && optionsLabel(item.options) && <div className='cto-options'>{optionsLabel(item.options)}</div>}
+                      <div className='cto-unit-price'>{formatPrice(item.unitPrice)} each</div>
+                      <div className='cto-stepper'>
+                        <button onClick={() => onUpdateQty(item.lineId, item.qty - 1)} aria-label='Decrease quantity'>
+                          <Minus size={12} />
+                        </button>
+                        <span>{item.qty}</span>
+                        <button onClick={() => onUpdateQty(item.lineId, item.qty + 1)} aria-label='Increase quantity'>
+                          <Plus size={12} />
+                        </button>
+                      </div>
                     </div>
-                    <div className='cto-unit-price'>{formatPrice(item.unitPrice)} each</div>
-                    <div className='cto-stepper'>
-                      <button onClick={() => onUpdateQty(item.lineId, item.qty - 1)} aria-label='Decrease quantity'>
-                        <Minus size={12} />
-                      </button>
-                      <span>{item.qty}</span>
-                      <button onClick={() => onUpdateQty(item.lineId, item.qty + 1)} aria-label='Increase quantity'>
-                        <Plus size={12} />
+                    <div className='cto-right'>
+                      <div className='cto-line-total'>{formatPrice(item.unitPrice * item.qty)}</div>
+                      <button className='cto-remove' onClick={() => onUpdateQty(item.lineId, 0)} aria-label='Remove item'>
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   </div>
-                  <div className='cto-right'>
-                    <div className='cto-line-total'>{formatPrice(item.unitPrice * item.qty)}</div>
-                    <button className='cto-remove' onClick={() => onUpdateQty(item.lineId, 0)} aria-label='Remove item'>
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className='cto-tear' aria-hidden='true' />
 
             <div className='cto-summary'>
-              <div className='cto-summary-row cto-summary-row--total'>
-                <span>Total</span>
+              <div className='cto-summary-row cto-summary-row--muted'>
+                <span>Items</span>
                 <span>{formatPrice(total)}</span>
               </div>
+              {serviceFee != null && (
+                <div className='cto-summary-row cto-summary-row--muted'>
+                  <span>Service fee</span>
+                  <span>{formatPrice(serviceFee)}</span>
+                </div>
+              )}
+              {deliveryFee != null && deliveryFee > 0 && (
+                <div className='cto-summary-row cto-summary-row--muted'>
+                  <span>
+                    <Truck size={13} /> Delivery
+                  </span>
+                  <span>{formatPrice(deliveryFee)}</span>
+                </div>
+              )}
+              <div className='cto-summary-row cto-summary-row--total'>
+                <span>Total</span>
+                <span>{formatPrice(total + Number(serviceFee || 0) + Number(deliveryFee || 0))}</span>
+              </div>
+              {deliveryFee != null && deliveryFee > 0 && <p className='cto-summary-note'>No delivery fee if you pick it up from the store.</p>}
             </div>
 
-            <button className='cto-send-btn' onClick={onSendQuotation}>
-              <Send size={16} /> Send Quotation to {storeName}
+            <button className='cto-send-btn' onClick={onCheckout}>
+              Checkout <ArrowRight size={17} />
             </button>
+            {onDownloadQuotation && (
+              <button className='cto-quote-btn' onClick={onDownloadQuotation}>
+                <FileDown size={15} /> Download a quotation (PDF)
+              </button>
+            )}
           </>
         )}
       </div>

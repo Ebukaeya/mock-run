@@ -264,8 +264,8 @@
 
 .pdo-subunit-chip--active {
   border-color: #37b4c5;
-  color: #1d6fd8;
-  background: rgba(55, 180, 197, 0.1);
+  color: #37b4c5;
+  background: #e9f6f8;
 }
 
 /* ---------- Badges ---------- */
@@ -304,17 +304,16 @@
   margin: 0 0 6px;
 }
 
-.pdo-description p {
+.pdo-description .slrt__body {
   font-size: 13.5px;
   line-height: 1.6;
   color: #47566b;
-  margin: 0;
 }
 
 .pdo-readmore {
   border: none;
   background: none;
-  color: #1d6fd8;
+  color: #37b4c5;
   font-weight: 700;
   font-size: 13.5px;
   cursor: pointer;
@@ -370,4 +369,35 @@
   .pdo-media {
     border-radius: 24px 24px 0 0;
   }
+}
+
+/* share + full page links */
+.pdo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pdo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #bfe5ea;
+  border-radius: 999px;
+  background: #f2fafb;
+  color: #23838f;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pdo-link:hover {
+  border-color: #a6dbe2;
+}
+
+/* photos with the background removed are see-through: show them on white */
+.pdo-media--clean,
+.pdo-media--clean .pdo-media-item {
+  background: #ffffff;
 }
