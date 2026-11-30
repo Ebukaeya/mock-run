@@ -209,7 +209,7 @@
   background: #f7f9fb;
   color: #0f2a47;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px; /* 16px or more: iPhones zoom in on smaller text fields */
   font-weight: 500;
   resize: vertical;
   transition:

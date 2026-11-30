@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/marketplaceTerms/pdf/:file",
+      "destination": "https://server-webstore-meta-517bb403c511.herokuapp.com/marketplaceTerms/pdf/:file"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

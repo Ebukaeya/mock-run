@@ -154,7 +154,10 @@ const paidText = (o) => {
 };
 
 export default function OrderTracking() {
-  const { orderNumber } = useParams();
+  /* links from WhatsApp sent while the template's button had "{{1}}" typed into its URL: /order/{{1}}SL-24QJHY */
+  const orderNumber = String(useParams().orderNumber || "")
+    .replace(/^(%7B%7B|\{\{)\d+(%7D%7D|\}\})/i, "")
+    .trim();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useMemo(() => new URLSearchParams(location.search), []); // eslint-disable-line react-hooks/exhaustive-deps
