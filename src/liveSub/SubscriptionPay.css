@@ -1,0 +1,398 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
+
+.slsub {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f8fb;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  color: #1f2a37;
+}
+
+.slsub__header {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.slsub__brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+
+.slsub__brand-store {
+  color: #1d6fd8;
+}
+
+.slsub__brand-lense {
+  color: #37b4c5;
+}
+
+.slsub__main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  box-sizing: border-box;
+}
+
+.slsub__footer {
+  padding: 18px 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #8a94a3;
+}
+
+/* ── card ── */
+.slsub__card {
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 18px;
+  padding: 26px 22px 22px;
+  box-shadow: 0 10px 30px rgba(15, 42, 71, 0.07);
+}
+
+.slsub__card--center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.slsub__eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #23838f;
+  margin-bottom: 6px;
+}
+
+.slsub__title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: #0f2a47;
+}
+
+.slsub__text {
+  margin: 6px 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.slsub__text strong {
+  color: #0f2a47;
+}
+
+.slsub__hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.slsub__note {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e9f6f8;
+  color: #14606b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slsub__state-icon {
+  margin-bottom: 8px;
+}
+
+.slsub__state-icon--ok {
+  color: #1f9d55;
+}
+
+.slsub__state-icon--muted {
+  color: #9aa4b2;
+}
+
+/* ── plan and price ── */
+.slsub__plan {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slsub__plan-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f2a47;
+  text-transform: capitalize;
+}
+
+.slsub__plan-period {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.slsub__save {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff3dc;
+  color: #9a6400;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.slsub__price {
+  margin-top: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.slsub__price-was {
+  font-size: 17px;
+  color: #9aa4b2;
+  text-decoration: line-through;
+  font-weight: 700;
+}
+
+.slsub__price-now {
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 900;
+  color: #0f2a47;
+  word-break: break-word;
+}
+
+.slsub__exact {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f9d55;
+}
+
+.slsub__points {
+  list-style: none;
+  margin: 16px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.slsub__points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.slsub__points svg {
+  color: #37b4c5;
+  flex-shrink: 0;
+}
+
+/* ── buttons ── */
+.slsub__btn {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+.slsub__btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.slsub__btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.slsub__btn--primary {
+  margin-top: 20px;
+  border: 0;
+  background: #1d6fd8;
+  color: #ffffff;
+}
+
+.slsub__btn--primary:hover:not(:disabled) {
+  background: #175bb3;
+}
+
+.slsub__btn--ghost {
+  border: 1.5px solid #d6dde6;
+  background: #ffffff;
+  color: #0f2a47;
+}
+
+.slsub__btn--ghost:hover:not(:disabled) {
+  border-color: #1d6fd8;
+  color: #1d6fd8;
+}
+
+.slsub__card--center .slsub__btn {
+  max-width: 320px;
+}
+
+.slsub__error {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c23a3a;
+}
+
+.slsub__fine {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #8a94a3;
+}
+
+/* ── coming back from Paystack ── */
+.slsub__notice {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e8f1fd;
+  border: 1px solid #c9ddfa;
+  color: #174a8c;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.slsub__notice--wait {
+  background: #fff8ea;
+  border-color: #f3dfb1;
+  color: #7a5200;
+}
+
+.slsub__notice > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.slsub__notice div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.slsub__notice strong {
+  font-size: 14.5px;
+}
+
+.slsub__notice-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.slsub__spin {
+  animation: slsub-spin 0.9s linear infinite;
+}
+
+@keyframes slsub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── loading ── */
+.slsub__card--loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slsub__sk {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eef2f6 25%, #f6f8fb 50%, #eef2f6 75%);
+  background-size: 200% 100%;
+  animation: slsub-shimmer 1.2s ease-in-out infinite;
+}
+
+.slsub__sk--title {
+  height: 26px;
+  width: 70%;
+}
+
+.slsub__sk--line {
+  height: 60px;
+}
+
+.slsub__sk--price {
+  height: 40px;
+  width: 50%;
+}
+
+.slsub__sk--btn {
+  height: 52px;
+}
+
+@keyframes slsub-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .slsub__card {
+    padding: 22px 16px 18px;
+  }
+
+  .slsub__title {
+    font-size: 21px;
+  }
+
+  .slsub__price-now {
+    font-size: 32px;
+  }
+
+  .slsub__btn {
+    font-size: 15px;
+  }
+}

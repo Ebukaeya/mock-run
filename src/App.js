@@ -31,6 +31,7 @@ import "./styles/backNav.css";
 import SeoManager from "./site/SeoManager.jsx";
 import OrderTracking from "./storecatelogue/OrderTracking.jsx";
 import ProductPage from "./storecatelogue/ProductPage.jsx";
+import SubscriptionPay from "./liveSub/SubscriptionPay";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -93,6 +94,7 @@ function App() {
         <Route path='/solutions/ecommerce' element={<ECommerce />} />
         <Route path='/solutions/warehouse-integration' element={<WarehouseIntegration />} />
         <Route path='/portals' element={<PortalSelection />} />
+        <Route path='/live/sub/:code' element={<SubscriptionPay />} />
         <Route path='/bookedOrders/' element={<BookOrder />} />
         <Route path='/stores/:storeID' element={<StoreCatalogue />} />
         <Route path='/check-out/' element={<HardwareCheckoutPage />} />
