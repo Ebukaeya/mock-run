@@ -16,10 +16,19 @@
 }
 
 .slsub__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: -0.3px;
   text-decoration: none;
+}
+
+.slsub__brand-logo {
+  width: 34px;
+  height: 34px;
+  display: block;
 }
 
 .slsub__brand-store {
@@ -35,15 +44,8 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 8px 16px 32px;
+  padding: 8px 16px 40px;
   box-sizing: border-box;
-}
-
-.slsub__footer {
-  padding: 18px 16px 24px;
-  text-align: center;
-  font-size: 12px;
-  color: #8a94a3;
 }
 
 /* ── card ── */
@@ -226,7 +228,10 @@
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
-  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.05s;
 }
 
 .slsub__btn:active:not(:disabled) {

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Landmark, CreditCard, ShieldCheck, CheckCircle2, Clock, AlertCircle, Loader2, RefreshCw, ArrowRight } from "lucide-react";
+import Footer from "../component/Footer";
+import logo from "./storelense-logo.png";
 import "./SubscriptionPay.css";
 
 /*
@@ -63,8 +65,11 @@ async function api(path, options = {}) {
 function Wordmark() {
   return (
     <a className='slsub__brand' href='https://www.storelense.com'>
-      <span className='slsub__brand-store'>Store</span>
-      <span className='slsub__brand-lense'>Lense</span>
+      <img className='slsub__brand-logo' src={logo} alt='' width='34' height='34' />
+      <span>
+        <span className='slsub__brand-store'>Store</span>
+        <span className='slsub__brand-lense'>Lense</span>
+      </span>
     </a>
   );
 }
@@ -331,7 +336,7 @@ function Shell({ children }) {
         <Wordmark />
       </header>
       <main className='slsub__main'>{children}</main>
-      <footer className='slsub__footer'>© {new Date().getFullYear()} StoreLense · Pragma Solutions Ltd</footer>
+      <Footer />
     </div>
   );
 }
