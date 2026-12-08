@@ -158,7 +158,7 @@ export const downloads = {
   mobile: {
     name: "StoreLense mobile app",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.ebukaeya.webstoreWV", // Google Play listing
-    appStoreUrl: null, // Apple App Store listing
+    appStoreUrl: "https://apps.apple.com/nl/app/storelense/id6831040445", // Apple App Store listing
     uses: ["Sell from your phone", "Restock and check stock", "Track credit and part payments", "See sales and profit"],
   },
   guide: {
