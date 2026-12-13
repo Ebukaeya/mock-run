@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Nunito", sans-serif;
 }
 
 .verification-header {
@@ -44,8 +44,10 @@
 }
 
 .code-input {
-  width: 60px;
+  width: 52px;
   height: 60px;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
   background: #2a3441;
   border: 2px solid #3a4651;
   border-radius: 12px;
@@ -69,18 +71,19 @@
 .verify-button {
   width: 100%;
   padding: 16px 20px;
-  background: #8b9dc3;
+  background: #1d6fd8;
   border: none;
   border-radius: 12px;
-  color: #1a2b42;
+  color: #ffffff;
+  font-family: "Nunito", sans-serif;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .verify-button:hover:not(:disabled) {
-  background: #9caac7;
+  background: #1559b0;
   transform: translateY(-1px);
 }
 
@@ -112,10 +115,13 @@
 .resend-button {
   background: none;
   border: none;
-  color: #4285f4;
+  padding: 0;
+  color: #5aa2ff;
+  font-family: "Nunito", sans-serif;
   font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
@@ -150,8 +156,8 @@
   }
 
   .code-input {
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 54px;
     font-size: 20px;
   }
 
@@ -174,5 +180,68 @@
   }
   100% {
     box-shadow: 0 0 0 0 rgba(66, 133, 244, 0);
+  }
+}
+
+/* Step badge and where the code went */
+.verification-step {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #1d6fd826;
+  color: #8fbaf5;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.verification-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  margin: 18px auto 0;
+  padding: 12px 14px;
+  border: 1px solid #5aa2ff40;
+  border-radius: 14px;
+  background: #1d6fd81f;
+  text-align: left;
+}
+
+.verification-channel--wa {
+  border-color: #25d36640;
+  background: #25d3661a;
+}
+
+.verification-channel-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1d6fd8;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.verification-channel--wa .verification-channel-icon {
+  background: #1a9e57;
+}
+
+.verification-channel b {
+  display: block;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.verification-channel small {
+  color: #b7c4d8;
+  font-size: 13px;
+}
+
+@media (max-width: 360px) {
+  .code-input {
+    width: 40px;
   }
 }

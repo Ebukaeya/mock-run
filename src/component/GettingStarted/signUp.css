@@ -233,7 +233,10 @@ body {
 
 .phone-input {
   flex: 1;
-  padding: 16px 20px;
+  min-width: 0; /* stays inside the form on narrow phones */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 16px;
   background: #2a3441;
   border: 1px solid #3a4651;
   border-left: none;
@@ -303,20 +306,20 @@ body {
 .continue-button {
   width: 100%;
   padding: 16px 20px;
-  background: #8b9dc3;
+  background: #1d6fd8;
   border: none;
   border-radius: 12px;
-  color: #1a2b42;
+  color: #ffffff;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
   margin-top: 20px;
   transition: background-color 0.2s;
   font-family: "Nunito", sans-serif;
 }
 
-.continue-button:hover {
-  background: #9caac7;
+.continue-button:hover:not(:disabled) {
+  background: #1559b0;
 }
 
 .continue-button:disabled {
@@ -359,4 +362,23 @@ body {
 /* Scrollable area for country options */
 .country-dropdown {
   overflow-y: auto;
+}
+
+/* Step badge and the general error box */
+.get-started-step {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #1d6fd826;
+  color: #8fbaf5;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.error-message--box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ff6b6b1a;
 }
