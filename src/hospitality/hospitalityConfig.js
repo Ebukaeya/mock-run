@@ -73,10 +73,10 @@ export const social = [
 export const downloads = {
   windows: {
     name: "StoreLense Hospitality for Windows",
-    version: "1.0.0",
+    version: "1.0.1",
     fileType: ".exe installer, 64-bit",
-    fileSize: null, // e.g. "92 MB"
-    url: "https://github.com/Ebukaeya/storelense-hospitality-windows/releases/download/v1.0.0/StoreLense-Hospitality-Setup-1.0.0-x64.exe", // StoreLense-Hospitality-Setup-x.y.z-x64.exe on your download server
+    fileSize: "115 MB",
+    url: "https://github.com/Ebukaeya/storelense-hospitality-windows/releases/download/v1.0.1/StoreLense-Hospitality-Setup-1.0.1-x64.exe", // StoreLense-Hospitality-Setup-x.y.z-x64.exe on your download server
     url32: null,
     requirements: ["Windows 10 or 11", "4 GB RAM, 300 MB free space", "Internet for the first sign-in", "Optional: 80 mm receipt printer and cash drawer"],
     steps: [

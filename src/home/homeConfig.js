@@ -150,6 +150,21 @@ export const downloads = {
       "Open StoreLense POS, sign in and print a test receipt.",
     ],
   },
+  windows: {
+    name: "StoreLense POS for Windows",
+    version: "1.0.0",
+    fileType: ".exe installer, 64-bit",
+    fileSize: "115 MB",
+    // new version: change the version here and in the link (…/download/v1.0.1/StoreLense-POS-Setup-1.0.1-x64.exe)
+    url: "https://github.com/Ebukaeya/storelense-pos-windows/releases/download/v1.0.0/StoreLense-POS-Setup-1.0.0-x64.exe",
+    features: ["Receipts print with no pop-up", "Cash drawer opens for cash sales", "Barcode labels", "For owners and staff"],
+    requirements: "Windows 10 or 11 · 4 GB RAM",
+    steps: [
+      "Download the installer and open it. If Windows says “Windows protected your PC”, click More info → Run anyway.",
+      "Choose Owner or manager, or Staff, then sign in.",
+      "Press Ctrl + , to pick the receipt printer and print a test receipt.",
+    ],
+  },
   web: {
     name: "StoreLense in your browser",
     url: "https://www.app.storelense.com",

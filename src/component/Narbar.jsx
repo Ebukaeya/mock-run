@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BarChart3, ChevronDown, Globe, Menu, MessageCircle, Package, ShoppingBag, UtensilsCrossed, Warehouse, X } from "lucide-react";
 import SiteLogo from "../site/SiteLogo";
+import PromoBar from "./PromoBar";
 import { contact, links, solutions } from "../site/siteConfig";
 import "../styles/siteNav.css";
 
@@ -63,6 +64,7 @@ const Navbar = () => {
 
   return (
     <header className={`slw-nav ${stuck ? "is-stuck" : ""} ${mobile ? "is-open" : ""}`} ref={ref}>
+      <PromoBar />
       <div className='slw-nav__bar'>
         <Link to='/' className='slw-nav__brand' aria-label='StoreLense home' onClick={close}>
           <SiteLogo />

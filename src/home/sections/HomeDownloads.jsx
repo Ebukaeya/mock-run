@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, Download, FileText, Globe } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Download, FileText, Globe, Monitor } from "lucide-react";
 import { PosMini, PosTerminal } from "../HomeDevices";
 import { downloads, screens } from "../homeConfig";
 import { wa } from "../../site/siteConfig";
@@ -9,22 +9,13 @@ import "./HomeDownloads.css";
 function GetLink({ href, ask, className, children, download }) {
   if (href) {
     return (
-      <a
-        className={className}
-        href={href}
-        {...(download ? { download } : { target: "_blank", rel: "noopener noreferrer" })}
-      >
+      <a className={className} href={href} {...(download ? { download } : { target: "_blank", rel: "noopener noreferrer" })}>
         {children}
       </a>
     );
   }
   return (
-    <a
-      className={className}
-      href={wa(`Hi StoreLense, please send me the download link for ${ask}.`)}
-      target='_blank'
-      rel='noopener noreferrer'
-    >
+    <a className={className} href={wa(`Hi StoreLense, please send me the download link for ${ask}.`)} target='_blank' rel='noopener noreferrer'>
       {children}
     </a>
   );
@@ -45,10 +36,12 @@ const AppleIcon = () => (
   </svg>
 );
 
-/* Downloads: the StoreLense POS app (APK) for our devices; everything else from the app stores */
+/* Downloads: the StoreLense POS app (APK) for our devices, the Windows app for PCs and tills;
+   everything else from the app stores */
 export default function HomeDownloads() {
-  const { pos, mobile, web, guide } = downloads;
+  const { pos, mobile, web, windows: win, guide } = downloads;
   const [open, setOpen] = useState(false);
+  const [winOpen, setWinOpen] = useState(false);
 
   return (
     <section className='slw-dl' id='download'>
@@ -56,9 +49,7 @@ export default function HomeDownloads() {
         <div className='slw-dl__head'>
           <span className='slw-eyebrow'>Download</span>
           <h2 className='slw-h2'>Get StoreLense on every device.</h2>
-          <p className='slw-lead'>
-            One account works everywhere: on our POS devices, your phones and tablets, and any web browser.
-          </p>
+          <p className='slw-lead'>One account works everywhere: on our POS devices, Windows PCs, your phones and tablets, and any web browser.</p>
         </div>
 
         <div className='slw-dl__grid'>
@@ -74,28 +65,15 @@ export default function HomeDownloads() {
             </div>
             <span className='slw-dl__tag'>For StoreLense POS devices</span>
             <h3>{pos.name}</h3>
-            <p>
-              Install it on StoreLense POS and StoreLense Mini. Receipts print on the built-in printer and the camera
-              scans barcodes and receipt QR codes.
-            </p>
-            <GetLink
-              href={pos.apkUrl}
-              ask='the StoreLense POS app (APK)'
-              download='StoreLense-POS.apk'
-              className='slw-btn slw-btn--white slw-dl__btn'
-            >
+            <p>Install it on StoreLense POS and StoreLense Mini. Receipts print on the built-in printer and the camera scans barcodes and receipt QR codes.</p>
+            <GetLink href={pos.apkUrl} ask='the StoreLense POS app (APK)' download='StoreLense-POS.apk' className='slw-btn slw-btn--white slw-dl__btn'>
               <Download size={18} /> Download the POS app (APK)
             </GetLink>
             <span className='slw-dl__meta'>
               Version {pos.version}
               {pos.fileSize ? ` · ${pos.fileSize}` : ""} · Android
             </span>
-            <button
-              type='button'
-              className={`slw-dl__how ${open ? "is-open" : ""}`}
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-            >
+            <button type='button' className={`slw-dl__how ${open ? "is-open" : ""}`} onClick={() => setOpen(!open)} aria-expanded={open}>
               How to install <ChevronDown size={18} />
             </button>
             <div className={`slw-dl__steps ${open ? "is-open" : ""}`}>
@@ -151,16 +129,60 @@ export default function HomeDownloads() {
           </article>
         </div>
 
+        {/* Windows PCs and tills */}
+        {win && (
+          <article className='slw-dl__win'>
+            <span className='slw-dl__winIc' aria-hidden='true'>
+              <Monitor size={30} />
+            </span>
+
+            <div className='slw-dl__winBody'>
+              <span className='slw-dl__tag slw-dl__tag--dark'>For Windows PCs and tills</span>
+              <h3>{win.name}</h3>
+              <p>
+                StoreLense on your counter PC. Receipts go straight to the receipt printer, the cash drawer opens by itself, and staff sign in on the same
+                computer.
+              </p>
+              <ul className='slw-dl__winFeats'>
+                {win.features.map((f) => (
+                  <li key={f}>
+                    <Check size={15} strokeWidth={3} /> {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className='slw-dl__winSide'>
+              <GetLink href={win.url} ask='StoreLense POS for Windows' className='slw-btn slw-dl__winBtn'>
+                <Download size={18} /> Download for Windows
+              </GetLink>
+              <span className='slw-dl__winMeta'>
+                Version {win.version}
+                {win.fileSize ? ` · ${win.fileSize}` : ""} · {win.fileType}
+              </span>
+              <span className='slw-dl__winMeta'>{win.requirements}</span>
+              <button type='button' className={`slw-dl__winHow ${winOpen ? "is-open" : ""}`} onClick={() => setWinOpen(!winOpen)} aria-expanded={winOpen}>
+                How to install <ChevronDown size={18} />
+              </button>
+            </div>
+
+            <div className={`slw-dl__winSteps ${winOpen ? "is-open" : ""}`}>
+              <ol>
+                {win.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          </article>
+        )}
+
         {/* Training guide */}
         <a className='slw-dl__guide' href={guide.file} download={guide.fileName}>
           <img src={guide.cover} alt='' loading='lazy' />
           <span className='slw-dl__guideText'>
             <span className='slw-dl__tag slw-dl__tag--dark'>Training guide</span>
             <b>The new Sales Point &amp; Sales Book</b>
-            <small>
-              How to sell, take payment, handle returns and credit, and keep working when the internet is down. For
-              cashiers and store owners.
-            </small>
+            <small>How to sell, take payment, handle returns and credit, and keep working when the internet is down. For cashiers and store owners.</small>
           </span>
           <span className='slw-dl__guideBtn'>
             <FileText size={18} /> Download PDF

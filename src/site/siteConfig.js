@@ -35,6 +35,24 @@ export const links = {
   deleteAccount: "/delete-account",
 };
 
+/*
+ * The offer bar above the nav (component/PromoBar.jsx).
+ * It shows until `endsAt` (Lagos time), then hides by itself. Set `active: false` to hide it now.
+ * `discount`: e.g. "15% off" or "₦20,000 off". Leave empty to say "Special prices".
+ * `shortText`: what phones show (the bar is narrow there).
+ */
+export const promo = {
+  active: true,
+  id: "xmas-2026", // change for a new offer, so people who closed the last one see it
+  endsAt: "2027-01-31T23:59:59+01:00",
+  label: "Christmas offer",
+  discount: "25% off",
+  text: "on StoreLense POS hardware. Order before 31 January.",
+  shortText: "Christmas deals on POS hardware",
+  cta: "Shop hardware",
+  href: "/pos-setup",
+};
+
 export const solutions = [
   {
     key: "retail",

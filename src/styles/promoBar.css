@@ -1,0 +1,161 @@
+/* ----- Offer bar above the site nav (PromoBar.jsx) ----- */
+
+/* Pages already leave room for the 72px nav; the bar adds 40px on top */
+body.slw-hasPromo {
+  padding-top: 40px;
+}
+
+.slw-promo {
+  position: relative;
+  height: 40px;
+  padding: 0 44px;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(226, 59, 59, 0.35) 0%, rgba(226, 59, 59, 0) 38%),
+    radial-gradient(circle at 88% 50%, rgba(55, 180, 197, 0.25) 0%, rgba(55, 180, 197, 0) 36%), #0f2a47;
+  color: #ffffff;
+  font-family: "Nunito", sans-serif;
+}
+
+.slw-promo__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
+.slw-promo__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #e23b3b;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.slw-promo__text {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  color: #dbe5f2;
+}
+
+.slw-promo__text b {
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.slw-promo__short,
+.slw-promo__ctaShort {
+  display: none;
+}
+
+.slw-promo__short {
+  align-items: center;
+  gap: 6px;
+}
+
+.slw-promo__short svg {
+  flex-shrink: 0;
+  color: #ff8a8a;
+}
+
+.slw-promo__cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f2a47;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.slw-promo__cta:hover {
+  background: #eaf2fd;
+}
+
+.slw-promo__cta:focus-visible,
+.slw-promo__close:focus-visible {
+  outline: 2px solid #7fd6e2;
+  outline-offset: 2px;
+}
+
+.slw-promo__close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #b9c9e0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.slw-promo__close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .slw-promo {
+    padding: 0 40px 0 12px;
+  }
+
+  .slw-promo__inner {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .slw-promo__long,
+  .slw-promo__ctaLong,
+  .slw-promo__badge {
+    display: none;
+  }
+
+  .slw-promo__short {
+    display: inline-flex;
+  }
+
+  .slw-promo__ctaShort {
+    display: inline;
+  }
+
+  .slw-promo__text {
+    font-size: 13px;
+  }
+}
+
+/* The phone menu fits under the bar and the nav */
+@media (max-width: 900px) {
+  body.slw-hasPromo .slw-nav__menu {
+    max-height: calc(100vh - 104px);
+    max-height: calc(100dvh - 104px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slw-promo__cta {
+    transition: none;
+  }
+}
