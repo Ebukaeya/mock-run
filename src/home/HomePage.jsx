@@ -10,6 +10,7 @@ import HomeScan from "./sections/HomeScan.jsx";
 import HomeMobile from "./sections/HomeMobile.jsx";
 import HomeTeam from "./sections/HomeTeam.jsx";
 import HomeWhoFor from "./sections/HomeWhoFor.jsx";
+import HomeSetups from "./sections/HomeSetups.jsx";
 import HomeHardware from "./sections/HomeHardware.jsx";
 import HomePricing from "./sections/HomePricing.jsx";
 import HomeDownloads from "./sections/HomeDownloads.jsx";
@@ -36,6 +37,7 @@ export default function HomePage() {
         <HomeTeam />
         <HospitalityTeaser />
         <HomeWhoFor />
+        <HomeSetups />
         <HomeHardware />
         <HomePayments />
         <HomePricing />

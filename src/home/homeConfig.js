@@ -35,6 +35,14 @@ import clientInteriors from "../assessStatic/pictures/clients/client-interiors-s
 import posHeld from "./assets/storelense-pos-held.jpg";
 import posAndMini from "./assets/storelense-pos-and-mini.jpg";
 
+/* "Meet the setups" video: cover image and device pictures */
+import setupsPoster from "./assets/setups/setups-poster.jpg";
+import setupPos from "./assets/setups/setup-pos.webp";
+import setupMini from "./assets/setups/setup-mini.webp";
+import setupAndroid from "./assets/setups/setup-android.webp";
+import setupWindows from "./assets/setups/setup-windows.webp";
+import setupPrinterScanner from "./assets/setups/setup-printer-scanner.webp";
+
 export const screens = {
   salesPoint: shotSalesPoint,
   scan: shotScan,
@@ -107,6 +115,25 @@ export const explainer = {
   title: "See StoreLense in action",
   length: "About 2 minutes",
   points: ["Sell from the Sales Point and print a receipt", "Track stock across stores and warehouses", "Check the day's sales from your phone"],
+};
+
+/*
+ * "Meet the setups" video (shown above the Hardware section).
+ * Paste the YouTube link into `youtube`. Until then "Video coming soon" shows.
+ * `at` is the second in the video where each device starts. If you upload a
+ * different cut of the video, change these to match.
+ */
+export const setupsVideo = {
+  youtube: "https://www.youtube.com/watch?v=uPFZ4VNU5aY",
+  poster: setupsPoster,
+  length: "2 min 16 sec",
+  chapters: [
+    { at: 86, name: "StoreLense POS", text: "Touch screen, different sizes", img: setupPos },
+    { at: 95, name: "StoreLense Mini", text: "Fits in your hand", img: setupMini },
+    { at: 99, name: "Android touch terminal", text: "Large touch screen", img: setupAndroid },
+    { at: 103, name: "Windows touch terminal", text: "Runs StoreLense for Windows", img: setupWindows },
+    { at: 107, name: "Printer and scanner", text: "Come with both touch terminals", img: setupPrinterScanner },
+  ],
 };
 
 /* Payments with Kuda Bank */
