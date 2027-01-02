@@ -12,7 +12,8 @@ import {
   TrendingDown,
   Wallet,
 } from "lucide-react";
-import LegalPage, { Callout, Chips, CompanyCard, IconCards, LegalSection, SubBox } from "./LegalPage.jsx";
+import LegalPage, { COMPANY, Callout, Chips, CompanyCard, IconCards, LegalSection, SubBox } from "./LegalPage.jsx";
+import { wa } from "../../site/siteConfig";
 
 const sections = [
   { id: "s1", num: "01", title: "Introduction" },
@@ -22,14 +23,15 @@ const sections = [
   { id: "s5", num: "05", title: "Plans & Payment" },
   { id: "s6", num: "06", title: "Online Orders & Payouts" },
   { id: "s7", num: "07", title: "Your Data" },
-  { id: "s8", num: "08", title: "Intellectual Property" },
-  { id: "s9", num: "09", title: "Service Availability" },
-  { id: "s10", num: "10", title: "Disclaimer of Warranties" },
-  { id: "s11", num: "11", title: "Limitation of Liability" },
-  { id: "s12", num: "12", title: "Cancellation, Termination & Deletion" },
-  { id: "s13", num: "13", title: "Governing Law" },
-  { id: "s14", num: "14", title: "Changes to Terms" },
-  { id: "s15", num: "15", title: "Company Information" },
+  { id: "messages", num: "08", title: "Messages from Us" },
+  { id: "s8", num: "09", title: "Intellectual Property" },
+  { id: "s9", num: "10", title: "Service Availability" },
+  { id: "s10", num: "11", title: "Disclaimer of Warranties" },
+  { id: "s11", num: "12", title: "Limitation of Liability" },
+  { id: "s12", num: "13", title: "Cancellation, Termination & Deletion" },
+  { id: "s13", num: "14", title: "Governing Law" },
+  { id: "s14", num: "15", title: "Changes to Terms" },
+  { id: "s15", num: "16", title: "Company Information" },
 ];
 
 const s = Object.fromEntries(sections.map((x) => [x.id, x]));
@@ -43,7 +45,7 @@ export default function TermsOfService() {
       title='Clear terms,'
       accent='fair rules.'
       intro='These Terms govern your use of StoreLense and StoreLense Hospitality. Please read them carefully before creating an account or using the Service.'
-      meta={["Governed by Nigerian law", "Last updated: Nov 13 2026", "Pragma Solutions Ltd."]}
+      meta={["Governed by Nigerian law", "Last updated: Jan 2 2027", "Pragma Solutions Ltd."]}
       sections={sections}
     >
       <LegalSection {...s.s1}>
@@ -175,6 +177,51 @@ export default function TermsOfService() {
         <p style={{ marginTop: 16 }}>
           How we handle data is explained in our <a href='/data-policy'>Data Privacy Policy</a>.
         </p>
+      </LegalSection>
+
+      <LegalSection {...s.messages}>
+        <p>We contact you using the email address and phone number on your account. We send two kinds of messages.</p>
+        <SubBox title='8.1 — Service messages'>
+          <p>
+            These are part of the Service, so you receive them while you have an account. We send them by email, WhatsApp, SMS, or notifications in the app:
+          </p>
+          <Chips
+            stacked
+            items={[
+              "Sign-in and verification codes",
+              "Receipts, subscription renewals, failed payments, and payouts",
+              "Online orders and alerts about your stores, venues, and stock",
+              "Security notices, and changes to the Service, prices, or these Terms",
+            ]}
+          />
+        </SubBox>
+        <SubBox title='8.2 — Promotional messages'>
+          <p>
+            If you agree, we also send promotional messages by <strong>email</strong> and <strong>WhatsApp</strong>:
+          </p>
+          <Chips
+            stacked
+            items={[
+              "Promo alerts, discounts, and special offers",
+              "New features, products, and hardware",
+              "Tips, events, and news from StoreLense and our partners",
+            ]}
+          />
+          <Callout tone='ok'>
+            <strong>It's your choice.</strong> You don't have to agree to promotional messages to use the Service, and saying no doesn't change your plan or
+            your account.
+          </Callout>
+        </SubBox>
+        <SubBox title='8.3 — How to stop promotional messages'>
+          <p>
+            You can stop them at any time, free of charge. Email us at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or message us on{" "}
+            <a href={wa("Hi StoreLense, please stop sending me promotional messages.")} target='_blank' rel='noopener noreferrer'>
+              WhatsApp
+            </a>
+            , and tell us if you want to stop email, WhatsApp, or both. You will still receive service messages.
+          </p>
+        </SubBox>
+        <p style={{ marginTop: 16 }}>Your mobile network or internet provider may charge you for data or SMS.</p>
       </LegalSection>
 
       <LegalSection {...s.s8}>

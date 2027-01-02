@@ -7,6 +7,7 @@ import HomeHero from "./sections/HomeHero.jsx";
 import HomeClients from "./sections/HomeClients.jsx";
 import HomeSystem from "./sections/HomeSystem.jsx";
 import HomeScan from "./sections/HomeScan.jsx";
+import HomeInvoice from "./sections/HomeInvoice.jsx";
 import HomeMobile from "./sections/HomeMobile.jsx";
 import HomeTeam from "./sections/HomeTeam.jsx";
 import HomeWhoFor from "./sections/HomeWhoFor.jsx";
@@ -15,6 +16,7 @@ import HomeHardware from "./sections/HomeHardware.jsx";
 import HomePricing from "./sections/HomePricing.jsx";
 import HomeDownloads from "./sections/HomeDownloads.jsx";
 import HomeInhouse from "./sections/HomeInhouse.jsx";
+import HomeChoice from "./sections/HomeChoice.jsx";
 import HomeFinalCta from "./sections/HomeFinalCta.jsx";
 import HomeExplainer from "./sections/HomeExplainer.jsx";
 import HomePayments from "./sections/HomePayments.jsx";
@@ -34,6 +36,7 @@ export default function HomePage() {
         <HomeClients />
         <HomeSystem />
         <HomeScan />
+        <HomeInvoice />
         <HomeMobile />
         <HomeTeam />
         <HospitalityTeaser />
@@ -44,6 +47,7 @@ export default function HomePage() {
         <HomePricing />
         <HomeDownloads />
         <HomeInhouse />
+        <HomeChoice />
         <HomeFinalCta />
       </main>
       <Footer />

@@ -88,7 +88,7 @@ import "../styles/Contact.css";
     {
       icon: <Phone className='contact-info-icon' />,
       title: "Phone",
-      content: "+234 801 59273522",
+      content: "+234 815 927 3522",
       description: "Call us Monday to Friday 9AM-6PM",
     },
     {
@@ -340,9 +340,9 @@ const CONTACT_INFO = [
     color: "#2563EB",
     bg: "#EAF1FF",
     title: "Call us",
-    content: "+234 801 59273522",
+    content: "+234 815 927 3522",
     sub: "Mon – Fri, 9 AM – 6 PM",
-    href: "tel:+23480159273522",
+    href: "tel:+2348159273522",
     cta: "Call now",
   },
   {
@@ -350,7 +350,7 @@ const CONTACT_INFO = [
     color: "#16A34A",
     bg: "#E7F8EE",
     title: "WhatsApp",
-    content: "+234 801 59273522",
+    content: "+234 815 927 3522",
     sub: "Fastest response guaranteed",
     href: `${WHATSAPP_BASE}?text=Hi%20StoreLense%2C%20I%20have%20a%20question`,
     cta: "Open WhatsApp",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, CreditCard, Printer, ScanLine, Wifi } from "lucide-react";
+import { ArrowRight, Check, CreditCard, Printer, ScanLine, Wifi, MessageCircle } from "lucide-react";
 import { hardware } from "../homeConfig";
 import { contact, links } from "../../site/siteConfig";
 import "./HomeHardware.css";
@@ -78,7 +78,7 @@ export default function HomeHardware() {
                 target='_blank'
                 rel='noopener noreferrer'
               >
-                Ask about leasing
+                <MessageCircle size={18} /> Ask about leasing
               </a>
             </div>
           </div>

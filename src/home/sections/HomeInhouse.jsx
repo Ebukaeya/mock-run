@@ -25,11 +25,10 @@ const FACTS = [
 ];
 
 /* StoreLense in-house: the edition that runs on the shop's own PC.
-   Version, download link, steps and limits are in homeConfig.js (downloads.inhouse). */
+   Version, download link and steps are in homeConfig.js (downloads.inhouse). */
 export default function HomeInhouse() {
   const { inhouse } = downloads;
-  const [open, setOpen] = useState("");
-  const toggle = (name) => setOpen(open === name ? "" : name);
+  const [open, setOpen] = useState(false);
 
   const hasFile = Boolean(inhouse.url);
   const downloadHref = inhouse.url || wa("Hi StoreLense, please send me the installer for StoreLense in-house.");
@@ -51,7 +50,7 @@ export default function HomeInhouse() {
                 <Download size={18} /> {hasFile ? "Download for Windows" : "Ask for the installer"}
               </a>
               <a className='slw-btn slw-btn--wa' href={helpHref} target='_blank' rel='noopener noreferrer'>
-                <MessageCircle size={18} /> Get help on WhatsApp
+                <MessageCircle size={18} /> Ask on WhatsApp
               </a>
             </div>
             <p className='slw-ih__meta'>
@@ -125,8 +124,8 @@ export default function HomeInhouse() {
         </dl>
 
         <div className='slw-ih__more'>
-          <div className={`slw-ih__fold ${open === "steps" ? "is-open" : ""}`}>
-            <button type='button' onClick={() => toggle("steps")} aria-expanded={open === "steps"} aria-controls='slw-ih-steps'>
+          <div className={`slw-ih__fold ${open ? "is-open" : ""}`}>
+            <button type='button' onClick={() => setOpen(!open)} aria-expanded={open} aria-controls='slw-ih-steps'>
               How to install, and the PC you need <ChevronDown size={20} />
             </button>
             <div className='slw-ih__body' id='slw-ih-steps'>
@@ -139,20 +138,6 @@ export default function HomeInhouse() {
                 <p>
                   <b>The PC:</b> {inhouse.requirements}
                 </p>
-              </div>
-            </div>
-          </div>
-          <div className={`slw-ih__fold ${open === "limits" ? "is-open" : ""}`}>
-            <button type='button' onClick={() => toggle("limits")} aria-expanded={open === "limits"} aria-controls='slw-ih-limits'>
-              What needs StoreLense online instead <ChevronDown size={20} />
-            </button>
-            <div className='slw-ih__body' id='slw-ih-limits'>
-              <div>
-                <ul>
-                  {inhouse.notIncluded.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { Ban, Cloud, Download, Eye, Fingerprint, Lock, PencilLine, Radar, RefreshCw, Trash2, Users } from "lucide-react";
-import LegalPage, { Callout, Chips, CompanyCard, EmailBox, IconCards, LegalSection, SubBox } from "./LegalPage.jsx";
+import LegalPage, { COMPANY, Callout, Chips, CompanyCard, EmailBox, IconCards, LegalSection, SubBox } from "./LegalPage.jsx";
+import { wa } from "../../site/siteConfig";
 
 const sections = [
   { id: "intro", num: "01", title: "Introduction" },
@@ -27,7 +28,7 @@ export default function StorelensePrivacyPolicy() {
       title='Your data,'
       accent='protected.'
       intro='This policy explains how Pragma Solutions Ltd. collects, uses, shares, and protects information when you use StoreLense, StoreLense Hospitality, and related services.'
-      meta={["NDPA 2023 compliant", "Last updated: Nov 13 2026", "Pragma Solutions Ltd. — Nigeria"]}
+      meta={["NDPA 2023 compliant", "Last updated: Jan 2 2027", "Pragma Solutions Ltd. — Nigeria"]}
       sections={sections}
     >
       <LegalSection {...s.intro}>
@@ -128,7 +129,8 @@ export default function StorelensePrivacyPolicy() {
             "Process subscriptions",
             "Take online orders and pay venues",
             "Track stock and sales",
-            "Send receipts, alerts, and service emails",
+            "Send receipts, codes, alerts, and service messages",
+            "Send offers and news by email and WhatsApp, if you agree",
             "Customer support",
             "Improve performance",
             "Keep the Service secure",
@@ -139,6 +141,20 @@ export default function StorelensePrivacyPolicy() {
         <Callout tone='ok'>
           <strong>We do not sell your personal data</strong>, and we do not use your business data for advertising.
         </Callout>
+        <SubBox title='3.1 — Promotional messages'>
+          <p>
+            If you agree, we use your name, email address, and phone number to send you promo alerts, offers, and product news by email and WhatsApp. We don't
+            send our promotions to the customers you save in StoreLense.
+          </p>
+          <p>
+            You can stop these messages at any time. Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or message us on{" "}
+            <a href={wa("Hi StoreLense, please stop sending me promotional messages.")} target='_blank' rel='noopener noreferrer'>
+              WhatsApp
+            </a>
+            . We keep a note of your choice so we don't message you again. You will still receive service messages, such as codes, receipts, and security
+            notices.
+          </p>
+        </SubBox>
       </LegalSection>
 
       <LegalSection {...s["legal-basis"]}>
@@ -146,6 +162,9 @@ export default function StorelensePrivacyPolicy() {
           Under the <strong>Nigeria Data Protection Act (NDPA) 2023</strong> and other applicable laws, we process data based on:
         </p>
         <Chips items={["Performance of a contract", "Legal obligations", "Legitimate business interests", "Your consent (where required)"]} />
+        <p style={{ marginTop: 16 }}>
+          We send promotional messages only with your consent. You can take it back at any time, and this doesn't affect messages we have already sent.
+        </p>
       </LegalSection>
 
       <LegalSection {...s["data-sharing"]}>
@@ -158,7 +177,8 @@ export default function StorelensePrivacyPolicy() {
               "Paystack — card payments and subscriptions",
               "Apple — App Store subscriptions on iPhone and iPad",
               "Cloud hosting and database providers — to run and store the Service",
-              "Email and SMS providers — to send codes, receipts, and notices",
+              "Email and SMS providers — to send codes, receipts, notices, and, if you agree, offers",
+              "Meta (WhatsApp) — to send codes, notices, and, if you agree, offers",
               "Expo — to deliver push notifications to the mobile apps",
               "AI image provider — only if you choose to generate a logo",
             ]}
@@ -249,7 +269,7 @@ export default function StorelensePrivacyPolicy() {
             { icon: Eye, title: "Access", text: "Ask what personal data we hold about you" },
             { icon: PencilLine, title: "Correction", text: "Fix wrong or incomplete details, in Settings or by asking us" },
             { icon: Trash2, title: "Deletion", text: "Delete your account in Settings → Privacy and data" },
-            { icon: Ban, title: "Objection", text: "Object to certain processing" },
+            { icon: Ban, title: "Objection", text: "Stop promotional messages at any time, or object to other processing" },
             { icon: Download, title: "Portability", text: "Ask for a copy of your data" },
           ]}
         />

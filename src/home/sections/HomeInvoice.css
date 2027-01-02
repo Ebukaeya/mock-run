@@ -1,0 +1,228 @@
+/* Generate an invoice: three steps, each with its real screen */
+.slw-inv {
+  padding: 104px 0;
+  background: #f5f8fc;
+}
+
+.slw-inv__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 56px;
+}
+
+.slw-inv__title {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(34px, 4.3vw, 54px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #0f2a47;
+}
+
+.slw-inv__intro {
+  flex: 0 1 440px;
+}
+
+.slw-inv__intro p {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4a5b70;
+}
+
+/* The tracks let each picture keep its own width while the three texts stay in equal thirds */
+.slw-inv__stage {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 347fr) minmax(0, 40fr) minmax(0, 47fr) minmax(0, 20fr) minmax(0, 279fr)
+    minmax(0, 40fr) minmax(0, 121fr) minmax(0, 20fr) minmax(0, 206fr);
+  row-gap: 44px;
+  align-items: center;
+  margin: 56px 0 0;
+  padding: 48px 32px 40px;
+  border-radius: 36px;
+  background: #dce8f8;
+  list-style: none;
+}
+
+.slw-inv__stage li {
+  display: contents;
+}
+
+.slw-inv__pic {
+  grid-row: 1;
+}
+
+.slw-inv__pic--book {
+  grid-column: 1 / 4;
+}
+
+.slw-inv__pic--invoice {
+  grid-column: 5 / 8;
+}
+
+.slw-inv__pic--phone {
+  grid-column: 9 / 10;
+  padding: 9px;
+  border-radius: 34px;
+  background: #0b1726;
+  box-shadow: 0 26px 48px rgba(15, 42, 71, 0.34);
+}
+
+.slw-inv__pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slw-inv__pic--book img {
+  border-radius: 18px;
+  box-shadow: 0 22px 44px rgba(15, 42, 71, 0.16);
+}
+
+.slw-inv__pic--invoice img {
+  border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(15, 42, 71, 0.26);
+}
+
+.slw-inv__pic--phone img {
+  border-radius: 26px;
+}
+
+.slw-inv__text {
+  display: flex;
+  grid-row: 2;
+  align-self: start;
+  gap: 14px;
+}
+
+.slw-inv__stage li:nth-child(1) .slw-inv__text {
+  grid-column: 1 / 2;
+}
+
+.slw-inv__stage li:nth-child(2) .slw-inv__text {
+  grid-column: 3 / 6;
+}
+
+.slw-inv__stage li:nth-child(3) .slw-inv__text {
+  grid-column: 7 / 10;
+}
+
+.slw-inv__text > span {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #0f2a47;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 36px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.slw-inv__text h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #0f2a47;
+}
+
+.slw-inv__text p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #33475e;
+}
+
+.slw-inv a:focus-visible {
+  outline: 3px solid #0f2a47;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .slw-inv {
+    padding: 80px 0;
+  }
+
+  .slw-inv__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .slw-inv__intro {
+    flex: none;
+    max-width: 620px;
+  }
+
+  .slw-inv__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 52px;
+    margin-top: 40px;
+    padding: 40px;
+  }
+
+  .slw-inv__stage li {
+    display: block;
+  }
+
+  .slw-inv__pic {
+    max-width: 620px;
+    margin: 20px auto 0;
+  }
+
+  .slw-inv__pic--phone {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .slw-inv {
+    padding: 72px 0;
+  }
+
+  .slw-inv__intro {
+    width: 100%;
+  }
+
+  .slw-inv__intro p {
+    font-size: 16px;
+  }
+
+  .slw-inv__intro .slw-btn {
+    width: 100%;
+  }
+
+  .slw-inv__stage {
+    gap: 46px;
+    margin-top: 32px;
+    padding: 28px 16px 32px;
+    border-radius: 28px;
+  }
+
+  .slw-inv__text {
+    gap: 12px;
+  }
+
+  .slw-inv__text h3 {
+    font-size: 19px;
+  }
+
+  .slw-inv__text p {
+    font-size: 15px;
+  }
+
+  .slw-inv__pic--book img {
+    border-radius: 12px;
+  }
+
+  .slw-inv__pic--phone {
+    max-width: 214px;
+  }
+}

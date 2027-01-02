@@ -31,11 +31,6 @@
   margin-top: 32px;
 }
 
-/* Dark text on WhatsApp green, so the label is easy to read */
-.slw-ih .slw-btn--wa {
-  color: #06251a;
-}
-
 .slw-ih a:focus-visible,
 .slw-ih button:focus-visible {
   outline: 3px solid #7fd6e2;
@@ -264,12 +259,8 @@
   color: #b3c4d8;
 }
 
-/* ----- Install steps and limits ----- */
+/* ----- Install steps ----- */
 .slw-ih__more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 18px;
   margin-top: 56px;
 }
 
@@ -329,8 +320,8 @@
   overflow: hidden;
 }
 
-.slw-ih__body ol,
-.slw-ih__body ul {
+.slw-ih__body ol {
+  max-width: 880px;
   margin: 0;
   padding: 4px 22px 20px 42px;
   font-size: 15px;
@@ -419,8 +410,6 @@
   }
 
   .slw-ih__more {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
     margin-top: 44px;
   }
 }
