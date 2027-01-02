@@ -166,8 +166,8 @@ export const payments = {
 export const downloads = {
   pos: {
     name: "StoreLense POS app",
-    version: "1.0.3",
-    apkUrl: "https://github.com/Ebukaeya/storelense-POS-z100/releases/download/v1.03/StorlensePOS_z100.apk", // paste the StoreLense POS APK link (package com.storelense.storelensepos)
+    version: "1.0.4",
+    apkUrl: "https://github.com/Ebukaeya/storelense-POS-z100/releases/download/v1.0.4/StoreLense-POS.apk", // paste the StoreLense POS APK link (package com.storelense.storelensepos)
 
     fileSize: "107 MB",
     devices: ["StoreLense POS (built-in receipt printer)", "StoreLense Mini (handheld, tap-to-pay)"],
@@ -179,11 +179,11 @@ export const downloads = {
   },
   windows: {
     name: "StoreLense POS for Windows",
-    version: "1.0.0",
+    version: "1.1.1",
     fileType: ".exe installer, 64-bit",
     fileSize: "115 MB",
     // new version: change the version here and in the link (…/download/v1.0.1/StoreLense-POS-Setup-1.0.1-x64.exe)
-    url: "https://github.com/Ebukaeya/storelense-pos-windows/releases/download/v1.0.0/StoreLense-POS-Setup-1.0.0-x64.exe",
+    url: "https://github.com/Ebukaeya/storelense-pos-windows/releases/download/v.1.1.1/StoreLense-POS-Setup-1.1.1-x64.exe",
     features: ["Receipts print with no pop-up", "Cash drawer opens for cash sales", "Barcode labels", "For owners and staff"],
     requirements: "Windows 10 or 11 · 4 GB RAM",
     steps: [
