@@ -14,6 +14,7 @@ import HomeSetups from "./sections/HomeSetups.jsx";
 import HomeHardware from "./sections/HomeHardware.jsx";
 import HomePricing from "./sections/HomePricing.jsx";
 import HomeDownloads from "./sections/HomeDownloads.jsx";
+import HomeInhouse from "./sections/HomeInhouse.jsx";
 import HomeFinalCta from "./sections/HomeFinalCta.jsx";
 import HomeExplainer from "./sections/HomeExplainer.jsx";
 import HomePayments from "./sections/HomePayments.jsx";
@@ -42,6 +43,7 @@ export default function HomePage() {
         <HomePayments />
         <HomePricing />
         <HomeDownloads />
+        <HomeInhouse />
         <HomeFinalCta />
       </main>
       <Footer />

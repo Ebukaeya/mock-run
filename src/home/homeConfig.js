@@ -192,6 +192,28 @@ export const downloads = {
       "Press Ctrl + , to pick the receipt printer and print a test receipt.",
     ],
   },
+  // In-house edition (sections/HomeInhouse.jsx): the installer for the shop's own PC
+  inhouse: {
+    version: "1.0.3",
+    fileSize: "about 210 MB",
+    // Empty: the button asks for the installer on WhatsApp. After publishing the release, paste the .exe link:
+    // https://github.com/Ebukaeya/storelense-inhouse-windows/releases/download/v1.0.3/StoreLense-Server-Setup-1.0.3.exe
+    url: "",
+    requirements: "Windows 11, Intel Core i3 or AMD Ryzen or newer, 8 GB memory, SSD with 50 GB free. Use a UPS, so a power cut doesn’t stop the PC.",
+    steps: [
+      "Download the installer on the PC that will stay in the shop and open it. If Windows says “Windows protected your PC”, click More info → Run anyway.",
+      "Type your licence key. This step uses the internet once.",
+      "Create the owner’s account, then choose a USB drive or a cloud folder for backups.",
+      "Connect the other tills and phones to the shop’s Wi-Fi and open the address the PC shows.",
+    ],
+    notIncluded: [
+      "The online store and Paystack payments",
+      "WhatsApp and SMS codes, and email receipts",
+      "AI features",
+      "Opening StoreLense from outside the shop",
+      "Scanning barcodes with a phone’s camera. USB and Bluetooth scanners work",
+    ],
+  },
   web: {
     name: "StoreLense in your browser",
     url: "https://www.app.storelense.com",
